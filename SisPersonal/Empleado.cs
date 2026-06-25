@@ -95,16 +95,6 @@ namespace EspacioEmpresa
             return salario;
         }
 
-
-        //propiedades
-        public string Nombre { get; }
-            public string Apellido => apellido;
-        public DateTime FechaNacimiento => fechaNacimiento;
-        public char EstadoCivil => estadoCivil;
-        public DateTime FechaIngreso => fechaIngreso;
-        public double SueldoBasico => sueldoBasico;
-        public Cargos Cargo => cargo;
-
         public enum Cargos //primer elemento = 0 e incrementa. 
                         // cargos Cargo = cargos.Auxiliar 
                         // int valorCargo = (int)Cargo; --> devuelve 0
