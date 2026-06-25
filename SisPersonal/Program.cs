@@ -34,7 +34,37 @@ empleados[2] = new Empleado(
     Cargos.Especialista
 );
 
-foreach (var e in empleados)
+//salarios total
+double montoTotalSalarios = 0;
+foreach (Empleado emp in empleados)
 {
-    e
+    montoTotalSalarios += emp.CalcularSalario();
 }
+
+Console.WriteLine($"Monto total de los salarios: ${montoTotalSalarios}");
+
+//proximo a jubilarse
+Empleado proximo = empleados[0]; //suponemos q el primero es mas proximo.
+foreach (Empleado emp in empleados)
+{
+    if (emp.AniosParaJubilarse() < proximo.AniosParaJubilarse() ) //si encuentro uno menor, lo reemplazo
+    {
+        proximo = emp;
+    }
+}
+
+Console.WriteLine("\nEmpleado más próximo a jubilarse:");
+Console.WriteLine($"Nombre: {proximo.Nombre}");
+Console.WriteLine($"Apellido: {proximo.Apellido}");
+Console.WriteLine($"Fecha de nacimiento: {proximo.FechaNacimiento}");
+Console.WriteLine($"Estado civil: {proximo.EstadoCivil}");
+Console.WriteLine($"Fecha de ingreso: {proximo.FechaIngreso.ToShortDateString()}");
+Console.WriteLine($"Sueldo básico: ${proximo.SueldoBasico}");
+Console.WriteLine($"Cargo: {proximo.Cargo}");
+
+Console.WriteLine($"Edad: {proximo.EdadEmpleado()} años");
+Console.WriteLine($"Antigüedad: {proximo.Antiguedad()} años");
+Console.WriteLine($"Años para jubilarse: {proximo.AniosParaJubilarse()}");
+Console.WriteLine($"Salario total: ${proximo.CalcularSalario()}");
+
+

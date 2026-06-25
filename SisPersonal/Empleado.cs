@@ -1,5 +1,16 @@
 namespace EspacioEmpresa
 {
+    public enum Cargos //primer elemento = 0 e incrementa. 
+                        // cargos Cargo = cargos.Auxiliar 
+                        // int valorCargo = (int)Cargo; --> devuelve 0
+    {
+            Auxiliar,
+            Administrativo,
+            Ingeniero,
+            Especialista,
+            Investigador
+    }      
+          
     public class Empleado
     {
         //campos
@@ -23,6 +34,15 @@ namespace EspacioEmpresa
             this.sueldoBasico = sueldoBasico;
             this.cargo = cargo;
         }
+
+        //propiedades
+        public string Nombre => nombre; //o get { return nombre;}
+        public string Apellido => apellido;
+        public DateTime FechaNacimiento => fechaNacimiento;
+        public char EstadoCivil => estadoCivil;
+        public DateTime FechaIngreso => fechaIngreso;
+        public double SueldoBasico => sueldoBasico;
+        public Cargos Cargo => cargo;
 
         //metodos
         public int Antiguedad()
@@ -95,16 +115,6 @@ namespace EspacioEmpresa
             return salario;
         }
 
-        public enum Cargos //primer elemento = 0 e incrementa. 
-                        // cargos Cargo = cargos.Auxiliar 
-                        // int valorCargo = (int)Cargo; --> devuelve 0
-        {
-            Auxiliar,
-            Administrativo,
-            Ingeniero,
-            Especialista,
-            Investigador
-        }
 
     }
 
